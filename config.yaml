@@ -1,0 +1,38 @@
+train_dir: data/qian/train
+val_dir: data/qian/test_a
+
+model:
+  channels: [55, 110, 220, 440]
+  depth: 2
+  expansion: 3
+  steps: 2
+
+aug:
+  cutblur: 0.3
+  gamma: 0.5
+  rgb_shuffle: 0.33
+  cutmix: 0.2
+  freq_cutmix: 0.15
+
+batch_size: 8
+accumulate: 2
+workers: 4
+val_every: 10
+
+stage1:
+  crop: 192
+  epochs: 1500
+  lr: 4.0e-4
+  min_lr: 1.0e-5
+  warmup: 2000
+  schedule: constant_linear
+  seed: 87
+
+stage2:
+  crop: 256
+  epochs: 160
+  lr: 8.0e-5
+  min_lr: 1.5e-5
+  warmup: 100
+  schedule: cosine
+  seed: 93
